@@ -23,8 +23,8 @@ public class Tag{
   public Tag(){
     this.tagType1=tagType.ERROR;
     this.tagName="";
-    this.parmName=null;
-    this.parmValue=null;
+    this.parmName=new ArrayList<>(10);
+    this.parmValue=new ArrayList<>(10);
   }
   
   public String formattedTag(){

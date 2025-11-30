@@ -21,20 +21,22 @@ public class Regexp{
     int j5=0;
     boolean found5;
     while(found5=m5.find(j5)){
+      Tag tag1=new Tag();
       int count5=m5.groupCount();
-      for(int i5=0;i5<=count5;i5++){
-        String str5=m5.group(i5);
-        System.out.println(str5);
+      if(count5!=4){
+        System.out.println("error parsing "+m5+" at "+j5);
       }
       String tagname=m5.group(2);
-      int tagtype=0;
+      Tag.tagType tagtype=Tag.tagType.ERROR;
       if(m5.group(1).equals("</")&&m5.group(4).equals(">")){
-        tagtype=1;
+        tagtype=Tag.tagType.END;
       }else if(m5.group(1).equals("<")&&m5.group(4).equals("/>")){
-        tagtype=2;
+        tagtype=Tag.tagType.STANDALONE;
       }else if(m5.group(1).equals("<")&&m5.group(4).equals(">")){
-        tagtype=3;
+        tagtype=Tag.tagType.START;
       }
+      tag1.tagName=tagname;
+      tag1.tagType1=tagtype;
       System.out.println("tagname: "+tagname);
       System.out.println("tagtype: "+tagtype);
       Matcher m4=p4.matcher(m5.group(3));
@@ -42,24 +44,17 @@ public class Regexp{
       int j=0;
       while(m4.find(j)){
         int count4=m4.groupCount();
-        System.out.println("items: "+count4);
-        for(int i=1;i<=count4;i++){
-          String s4=m4.group(i);
-          System.out.print("m4.group("+i+") "+s4+" ");
+        if(count4!=2){
+          System.out.println("error parsing "+m5.group(3)+" at position "+j);
         }
-        System.out.println();
+        tag1.parmName.add(m4.group(1));
+        tag1.parmValue.add(m4.group(2));
+        System.out.println(m4.group(1)+" "+m4.group(2));
         j=m4.end();
       }
+      String printstring=tag1.formattedTag();
+      System.out.println("Reconstituted tag: "+printstring);
       j5=m5.end();
     }
   }
 }
-//        String hay="<command name=\"reset\" other=\"something\" more=\"more and more\"/>\r\n";
-//        Matcher m=p3.matcher(hay);
-//        boolean found=m.find(0);
-//        System.out.println(found?"yes":"no");
-//        int count = m.groupCount();
-//        System.out.println(count);
-//        for(int i=0;i<=count;i++){
-//          System.out.println(m.group(i));
-//        }
